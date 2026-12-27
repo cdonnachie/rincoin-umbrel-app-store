@@ -8,7 +8,7 @@ services:
       APP_PORT: 3000
 
   pool:
-    image: ghcr.io/cdonnachie/rincoin-solo-pool:1.0.2@sha256:7519f82df14974fb84d2af0123ae2ec5299dd0c8bb4dc8005910d4e733daca0e
+    image: ghcr.io/cdonnachie/rincoin-solo-pool:1.0.3@sha256:7565a096e8a6914d42c3db7fe95e4d948a1eec6b9ccba1a709e459d03e824044
     user: "1000:1000"
     restart: on-failure
     stop_grace_period: 30s

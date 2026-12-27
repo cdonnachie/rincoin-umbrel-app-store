@@ -4,7 +4,7 @@ storage:
   dataRoot: data
 category: crypto
 name: Rincoin Solo Pool
-version: "1.0.2"
+version: "1.0.3"
 tagline: Solo mine Rincoin with your CPUs on your own node
 icon: https://raw.githubusercontent.com/cdonnachie/rincoin-umbrel-app-store/main/gallery/rincoin-solo-pool/icon.png
 description: >-
@@ -28,8 +28,10 @@ description: >-
   The pool makes no connection anywhere but your node. Rincoin Core has to be fully
   synchronised before the pool can hand out work.
 releaseNotes: >-
-  "Expected time to a block" now uses Rincoin's one-minute blocks. It was using five
-  minutes, so it showed five times too long.
+  The best share's percentage is now of the network difficulty of the share's own job. Rincoin's
+  difficulty changes with every block, so against the current difficulty an older share could
+  show over 100% without having been a block. The Blocks found note now gives a block reward
+  about 100 minutes to mature, not 8 hours.
 developer: Craig Donnachie
 website: https://www.rincoin.tech
 dependencies:
