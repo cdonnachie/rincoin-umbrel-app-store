@@ -4,7 +4,7 @@ storage:
   dataRoot: data
 category: crypto
 name: Rincoin Solo Pool
-version: "1.0.0"
+version: "1.0.1"
 tagline: Solo mine Rincoin with your CPUs on your own node
 icon: https://raw.githubusercontent.com/cdonnachie/rincoin-umbrel-app-store/main/gallery/rincoin-solo-pool/icon.png
 description: >-
@@ -27,7 +27,11 @@ description: >-
 
   The pool makes no connection anywhere but your node. Rincoin Core has to be fully
   synchronised before the pool can hand out work.
-releaseNotes: ""
+releaseNotes: >-
+  Shares are no longer rejected as low difficulty right after the pool raises a miner's
+  difficulty. cpuminer-opt takes up a new difficulty only with the next job, so the pool now
+  sends the job again with each change, and for a short while still counts shares at the
+  previous difficulty.
 developer: Craig Donnachie
 website: https://www.rincoin.tech
 dependencies:
