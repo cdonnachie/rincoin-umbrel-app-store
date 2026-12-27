@@ -1,0 +1,95 @@
+manifestVersion: 1.1
+id: rincoin-core
+storage:
+  dataRoot: data
+category: crypto
+name: Rincoin Core
+version: "1.2.1"
+tagline: Run a Rincoin node on your Umbrel
+icon: https://raw.githubusercontent.com/Rin-coin/rincoin/v1.2.1/src/qt/res/icons/rincoin-genesis.png
+description: >-
+  Run your own Rincoin (RIN) node with Rincoin Core. It downloads and checks every block of the
+  Rincoin network and helps keep it decentralised by relaying blocks and transactions to other
+  nodes.
+
+
+  Rincoin is mined with RinHash, a memory-hard algorithm made for CPUs, with a block about
+  every minute. The dashboard shows the sync, the peers on a globe, the latest blocks, the
+  network's hashrate and difficulty, and charts of both. To mine with your own computers,
+  install the Rincoin Solo Pool app, which takes its work from this node.
+
+
+  The Wallet tab creates a wallet, receives with a QR code, sends, shows an address's private
+  key or adds one from another wallet, encrypts the wallet, and downloads or restores a backup.
+
+
+  This app follows the Rincoin chain of the 1.2 releases from the original Rincoin repository
+  (rincoin.tech). It parted at block 840,010 from the chain of Rincoin Core 1.1.0, now called
+  Rincoin Classic.
+
+
+  The node is the Rincoin Core release, for x86 and ARM (Raspberry Pi), checked against the
+  release's published digests.
+releaseNotes: ""
+developer: Rincoin developers
+website: https://www.rincoin.tech
+dependencies: []
+repo: https://github.com/Rin-coin/rincoin
+support: https://github.com/Rin-coin/rincoin/issues
+
+port: 7882
+gallery: []
+path: ""
+
+defaultUsername: ""
+defaultPassword: ""
+
+widgets:
+  - id: "stats"
+    type: "four-stats"
+    refresh: "5s"
+    endpoint: "web:3000/api/widget/stats"
+    link: ""
+    example:
+      type: "four-stats"
+      link: ""
+      items:
+        - title: "Connections"
+          text: "12"
+          subtext: "peers"
+        - title: "Mempool"
+          text: "1.2"
+          subtext: "kB"
+        - title: "Est. hashrate"
+          text: "3.6"
+          subtext: "MH/s"
+        - title: "Block"
+          text: "870000"
+          subtext: "main"
+  - id: "sync"
+    type: "text-with-progress"
+    refresh: "2s"
+    endpoint: "web:3000/api/widget/sync"
+    link: ""
+    example:
+      type: "text-with-progress"
+      link: ""
+      title: "Blockchain sync"
+      text: "83%"
+      progressLabel: "Block 720,000 of 870,000"
+      progress: 0.83
+# The chain can be downloaded again; the wallet cannot. The wallet folder stays in backups.
+backupIgnore:
+  - data/rincoin/blocks/*
+  - data/rincoin/chainstate/*
+  - data/rincoin/indexes/*
+  - data/rincoin/debug.log
+  - data/rincoin/*/blocks/*
+  - data/rincoin/*/chainstate/*
+  - data/rincoin/*/indexes/*
+  - data/rincoin/*/debug.log
+  # Wallet files only pass through here
+  - data/transfer/*
+
+submitter: Craig Donnachie
+submission: https://github.com/cdonnachie/rincoin-umbrel-app-store

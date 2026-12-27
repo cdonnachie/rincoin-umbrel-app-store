@@ -1,0 +1,46 @@
+manifestVersion: 1.1
+id: rincoin-solo-pool
+storage:
+  dataRoot: data
+category: crypto
+name: Rincoin Solo Pool
+version: "1.0.0"
+tagline: Solo mine Rincoin with your CPUs on your own node
+icon: https://raw.githubusercontent.com/cdonnachie/rincoin-umbrel-app-store/main/gallery/rincoin-solo-pool/icon.png
+description: >-
+  A solo mining pool for Rincoin (RIN) that takes its work from the Rincoin Core app on your
+  Umbrel. Point your CPU miners at it with the rinhash algorithm, and each logs in with its own
+  Rincoin address: a block it finds pays that address the whole reward. There is no pool
+  balance, no payout to wait for and no pool fee.
+
+
+  The pool checks every share with RinHash and sets each miner's difficulty, so its page shows
+  real hashrates: how to connect a miner, the pool's hashrate, the expected time to a block at
+  that hashrate, each worker's shares and best share, and the blocks found as they mature. Its
+  charts show the hashrate of each worker, accepted and rejected shares, and how close the best
+  shares came to a block, over 24 hours or 7 days. Its Settings set the name written into each
+  block and the difficulty new miners start at.
+
+
+  Payouts can go to R and r addresses and to rin1 addresses.
+
+
+  The pool makes no connection anywhere but your node. Rincoin Core has to be fully
+  synchronised before the pool can hand out work.
+releaseNotes: ""
+developer: Craig Donnachie
+website: https://www.rincoin.tech
+dependencies:
+  - rincoin-core
+repo: https://github.com/cdonnachie/rincoin-solo-pool-docker
+support: https://github.com/cdonnachie/rincoin-solo-pool-docker/issues
+
+port: 7883
+gallery: []
+path: ""
+
+defaultUsername: ""
+defaultPassword: ""
+
+submitter: Craig Donnachie
+submission: https://github.com/cdonnachie/rincoin-umbrel-app-store
